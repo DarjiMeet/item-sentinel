@@ -1,0 +1,14 @@
+ultralytics==8.4.193
+transformers==4.46.3
+numpy==1.26.4
+scipy
+lap
+imageio-ffmpeg
+opencv-python
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart
+pydantic-settings
+pyyaml
+pytest
+httpx

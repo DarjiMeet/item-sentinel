@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/alerts.tsx","./src/api.ts","./src/camera.ts","./src/encoder.worker.ts","./src/main.tsx","./src/components/liveview.tsx","./src/components/regionpicker.tsx","./src/components/ui.tsx","./src/pages/eventdetail.tsx","./src/pages/eventspage.tsx","./src/pages/monitor.tsx","./src/pages/products.tsx"],"version":"5.6.3"}

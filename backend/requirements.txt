@@ -1,0 +1,7 @@
+# CPU-only PyTorch (default; ~1.5 GB smaller than the CUDA build):
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# NVIDIA GPU machines use requirements-gpu.txt instead.
+# Exact tested (CPU) versions of every package: requirements.lock
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+-r requirements-common.txt

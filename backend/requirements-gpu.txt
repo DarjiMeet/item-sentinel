@@ -1,0 +1,7 @@
+# CUDA 12.4 PyTorch for NVIDIA GPUs (Maxwell / compute capability 5.0 or newer,
+# driver >= 525). About 3 GB more disk than the CPU build.
+#   pip install -r requirements-gpu.txt --extra-index-url https://download.pytorch.org/whl/cu124
+# The app picks the GPU automatically (device: auto); scripts/selfcheck.py prints which device it used.
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+-r requirements-common.txt

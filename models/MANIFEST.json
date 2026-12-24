@@ -1,0 +1,25 @@
+{
+  "yolo11n.pt": {
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "license": "AGPL-3.0 (Ultralytics)"
+  },
+  "dinov2-small": {
+    "repo": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "license": "Apache-2.0 (DINOv2 weights)",
+    "sha256": {
+      "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+    }
+  },
+  "yoloe-26m-seg.pt": {
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26m-seg.pt",
+    "sha256": "585f5ec9028fd358035da8d860c27c56be285a795cba2076fba536a4391c2c83",
+    "license": "AGPL-3.0 (Ultralytics)"
+  },
+  "mobileclip2_b.ts": {
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts",
+    "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f",
+    "license": "Apple MobileCLIP2 (see github.com/apple/ml-mobileclip)"
+  }
+}

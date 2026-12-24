@@ -1,0 +1,49 @@
+# Copy to backend/config.yaml (or point THEFT_CONFIG at a file) and edit.
+# Every threshold is an UNCALIBRATED prototype default. Tune with scripts/eval_phase1.py
+# (matching) and scripts/replay.py --scenarios (tracking/events) on held-out room footage.
+# Omitted keys keep their defaults, so a config can contain only what you change.
+data_dir: data
+# 0 = no cap: process (and preview) every frame the camera delivers, adapting to the
+# hardware. A positive value caps the rate, e.g. 5 to leave CPU headroom on a slow PC.
+inference_max_fps: 0
+preview_max_fps: 0
+preview_max_width: 1280
+# "auto" = first usable CUDA GPU, else CPU. Or force "cpu" / "cuda" / "cuda:1".
+device: auto
+detector:
+  # Open-vocabulary YOLOE-26m: looks for each product's "what is it" description plus base_vocabulary.
+  # A closed-set checkpoint (e.g. models/yolo11n.pt) also works; then products must be one of its classes.
+  weights: models/yoloe-26m-seg.pt
+  text_encoder: models/mobileclip2_b.ts
+  imgsz: 640
+  conf: 0.1  # low on purpose: the tracking thresholds decide what starts or keeps a track
+  # With a table region set, detect within it (plus region_margin) for more detail per object.
+  focus_on_region: true
+  region_margin: 0.35
+  # Everyday objects always looked for, so unregistered items in the area show up as unknown.
+  base_vocabulary: [bottle, cup, wine glass, laptop, backpack, handbag, suitcase, cell phone, book, mouse, keyboard,
+    remote, scissors, vase, umbrella, teddy bear, clock, sports ball]
+  category_groups:
+  - [bottle, cup, vase, wine glass]
+  - [backpack, handbag, suitcase]
+  - [cell phone, remote]
+  - [laptop, book, keyboard]
+embedder: {model_dir: models/dinov2-small, input_size: 224, batch_size: 8, torch_threads: 3}
+quality: {min_crop_area_px: 600, min_side_px: 8, min_blur_var: 25.0, edge_margin_px: 3, max_person_overlap: 0.35}
+matching: {top_k: 3, accept_threshold: 0.55, margin: 0.05, any_label_threshold: 0.8}  # >= this similarity, any detector label
+tracking: {track_high_thresh: 0.2, track_low_thresh: 0.1, new_track_thresh: 0.22, match_thresh: 0.8, track_buffer_s: 2.0,
+  confirm_window_s: 2.0, confirm_min_votes: 3, confirm_min_fraction: 0.6, recognize_interval_unconfirmed_s: 0.25,
+  recognize_interval_confirmed_s: 1.0, contradict_votes: 4, max_gap_s: 4.0, max_speed_frac: 0.6, base_uncertainty_frac: 0.03,
+  ambiguity_frac: 0.15, max_instances_per_product: 0, copy_reconnect_frac: 0.12}  # 0 = any number of copies
+# auto_arm: monitoring starts by itself after warm-up and re-learns the view after the camera is moved.
+# spot_*: a lost item's resting spot is compared with how it looked there (still there >= present, empty <= vacated).
+events: {auto_arm: true, warmup_s: 5.0, baseline_stable_s: 1.5, unobserved_grace_s: 1.0, verify_delay_s: 3.0,
+  min_clear_obs: 3, settle_s: 2.0, move_jitter_frac: 0.35, exit_confirm_s: 1.0, needs_review_after_s: 30.0,
+  occlusion_overlap: 0.2, spot_present_sim: 0.75, spot_vacated_sim: 0.65, spot_check_interval_s: 0.5}
+# Clips run from pre_s before the incident began to post_s after the alert (at most max_clip_s).
+evidence: {pre_s: 10.0, post_s: 5.0, max_clip_s: 90.0, fps: 0, max_width: 1280, jpeg_quality: 70,
+  max_buffer_bytes: 268435456, clips_budget_bytes: 1073741824}
+# shift_frac: the camera counts as moved when the background shifts by this fraction of the frame width.
+health: {stale_frame_s: 2.0, frozen_s: 3.0, frozen_diff: 0.05, shift_frac: 0.02, shift_s: 2.0, rearm_after_s: 5.0,
+  reconnect_backoff_s: 2.0}
+
