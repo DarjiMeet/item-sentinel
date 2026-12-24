@@ -4,11 +4,6 @@
 
 ItemSentinel watches items on a table through a camera. It recognises each registered item, tracks it through blur and occlusion, and raises an alert with a video clip when an item leaves the monitored area. It reports what it observed: movement, possible removal, temporary obstruction or uncertainty. It never judges intent and never identifies people.
 
-> Formerly **TraceGuard**.
-
-<!-- Add a demo GIF or screenshot here, e.g. docs/demo.gif -->
-<!-- ![ItemSentinel demo](docs/demo.gif) -->
-
 ---
 
 ## Key idea: missing is not the same as stolen
